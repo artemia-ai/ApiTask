@@ -1,0 +1,51 @@
+@SupportTickets_HostAddress = http://localhost:5083
+
+### Список всех
+GET {{SupportTickets_HostAddress}}/api/tickets
+Accept: application/json
+
+### Фильтр
+GET {{SupportTickets_HostAddress}}/api/tickets?status=new&priority=high
+Accept: application/json
+
+### Одна
+GET {{SupportTickets_HostAddress}}/api/tickets/1
+Accept: application/json
+
+### 404
+GET {{SupportTickets_HostAddress}}/api/tickets/999
+Accept: application/json
+
+### Создать (201)
+POST {{SupportTickets_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "Тестовая заявка",
+  "priority": "High"
+}
+
+### Ошибка 400
+POST {{SupportTickets_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "ab",
+  "priority": "High"
+}
+
+### Закрыть (200)
+POST {{SupportTickets_HostAddress}}/api/tickets/1/close
+
+### Закрыть повторно (409)
+POST {{SupportTickets_HostAddress}}/api/tickets/1/close
+
+### Удалить (204)
+DELETE {{SupportTickets_HostAddress}}/api/tickets/2
+
+### Удалить повторно (404)
+DELETE {{SupportTickets_HostAddress}}/api/tickets/2
+
+### Статистика
+GET {{SupportTickets_HostAddress}}/api/tickets/stats
+Accept: application/json
